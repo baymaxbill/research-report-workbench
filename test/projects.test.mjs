@@ -18,6 +18,8 @@ test('projects isolate data and search returns active project results', () => {
     const result = store.search('alpha')
     assert.equal(result.sources.length, 1)
     assert.equal(result.sources[0].id, source.id)
+    const memory = store.retrieveProjectContext('alpha')
+    assert.ok(memory.length >= 1)
     const report = store.createReport({ title: '项目二报告', content: 'alpha 报告', citations: [] })
     store.setActiveProject('p_liquid')
     assert.equal(store.listSources().length, 0)
