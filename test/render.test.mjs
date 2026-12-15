@@ -342,3 +342,9 @@ test('new report modal offers AI generation and free writing', () => {
   assert.match(html, /自由撰写/)
   assert.match(html, /生成研报/)
 })
+
+test('App renders without missing state', () => {
+  const html = render(fakeReact.createElement(mod.__components.App, {}))
+  assert.match(html, /iw-top/)
+})
+
